@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Skee-Ball Scoreboard</title>
-<meta name="claude:search" content="A full-screen 1970s and 80s style Skee-Ball arcade scoreboard with today's best and all-time best scores, player names, today's date and a scrolling Top 10 leaderboard. It runs as a continuous random attract show: slot-machine reels, chasing marquee bulbs, a disco ball, sunbursts, groovy pop-up words and a logo man who bowls and dances to vintage machine sounds.">
+<meta name="claude:search" content="A full-screen retro Skee-Ball arcade scoreboard with today's best and all-time best scores, player names, today's date and a scrolling Top 10 leaderboard. It runs as a continuous random attract show with slot-machine reels, chasing marquee bulbs and a logo man who bowls and dances to vintage machine sounds.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;800;900&family=Shrikhand&family=Monoton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
   html,body{height:100%;width:100%;margin:0;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none}
   /* fixed 1920x1080 board, scaled to fit */
@@ -21,8 +21,6 @@
   #handBall{position:absolute;left:332.05px;top:106.61px;width:48px;height:48px;transform-origin:24px 24px}
   .fly{position:absolute;left:0;top:0;width:48px;height:48px;transform-origin:24px 24px;opacity:0}
   .ghost1{filter:opacity(.35)}.ghost2{filter:opacity(.15)}
-  #glove{position:absolute;left:0;top:0;width:150px;height:150px;opacity:0;transform:translate(2000px,0)}
-  #burst{position:absolute;left:0;top:0;width:220px;height:220px;opacity:0}
   #fx{position:absolute;inset:0;pointer-events:none}
   .confetti{position:absolute;width:14px;height:22px;border-radius:3px;animation:confetti 1.7s cubic-bezier(.2,.7,.4,1) forwards}
   @keyframes confetti{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
@@ -210,16 +208,6 @@
 89.80%{transform:translate(-10.0px,0.0px) rotate(-3.0deg) scale(1.060,0.920);animation-timing-function:ease-in-out}
 100.00%{transform:translate(0.0px,0.0px) rotate(0.0deg);animation-timing-function:ease-in-out}
 }
-@keyframes c_highfive{
-0.00%{transform:translate(0.0px,0.0px) rotate(0.0deg);animation-timing-function:ease-in-out}
-14.58%{transform:translate(0.0px,6.0px) rotate(-4.0deg) scale(1.060,0.920);animation-timing-function:ease-in-out}
-31.25%{transform:translate(30.0px,-16.0px) rotate(12.0deg) scale(0.970,1.050);animation-timing-function:ease-in-out}
-47.92%{transform:translate(30.0px,-16.0px) rotate(12.0deg) scale(0.970,1.050);animation-timing-function:ease-in-out}
-54.17%{transform:translate(22.0px,-10.0px) rotate(8.0deg) scale(1.020,1.000);animation-timing-function:ease-in-out}
-70.83%{transform:translate(0.0px,0.0px) rotate(0.0deg);animation-timing-function:ease-in-out}
-75.83%{transform:translate(0.0px,5.0px) rotate(0.0deg) scale(1.060,0.920);animation-timing-function:ease-in-out}
-100.00%{transform:translate(0.0px,0.0px) rotate(0.0deg);animation-timing-function:ease-in-out}
-}
 @keyframes c_cartwheel{
 0.00%{transform:translate(0.0px,0.0px) rotate(0.0deg);animation-timing-function:ease-in-out}
 7.81%{transform:translate(-10.0px,8.0px) rotate(-6.0deg) scale(1.050,0.920);animation-timing-function:ease-in-out}
@@ -265,27 +253,6 @@
 72.63%{transform:translate(10.0px,0.0px) rotate(4.0deg) skewX(12.0deg);animation-timing-function:ease-in-out}
 81.05%{transform:translate(-10.0px,-6.0px) rotate(-4.0deg) skewX(-12.0deg);animation-timing-function:ease-in-out}
 100.00%{transform:translate(0.0px,0.0px) rotate(0.0deg);animation-timing-function:ease-in-out}
-}
-@keyframes gloveFive{
-0.00%{transform:translate(1905.0px,50.1px) rotate(-25deg);opacity:1;animation-timing-function:ease-in-out}
-18.75%{transform:translate(1255.9px,20.1px) rotate(-18deg);opacity:1;animation-timing-function:ease-in-out}
-31.25%{transform:translate(1085.9px,10.1px) rotate(-8deg);opacity:1;animation-timing-function:ease-in-out}
-35.42%{transform:translate(1095.9px,6.1px) rotate(-6deg);opacity:1;animation-timing-function:ease-in-out}
-47.92%{transform:translate(1085.9px,10.1px) rotate(-8deg);opacity:1;animation-timing-function:ease-in-out}
-66.67%{transform:translate(1915.0px,70.1px) rotate(-30deg);opacity:0;animation-timing-function:ease-in-out}
-100.00%{transform:translate(1915.0px,70.1px) rotate(-30deg);opacity:0;animation-timing-function:ease-in-out}
-}
-@keyframes burst{0%,30%{transform:translate(1029px,-38px) scale(0);opacity:0}33%{transform:translate(1029px,-38px) scale(1.25);opacity:1}45%{transform:translate(1029px,-38px) scale(1);opacity:1}62%,100%{transform:translate(1029px,-68px) scale(1.1);opacity:0}}
-@keyframes c_robot{
-0.00%{transform:translate(0.0px,0.0px) rotate(0.0deg);animation-timing-function:steps(1,end)}
-12.50%{transform:translate(-10.0px,0.0px) rotate(-8.0deg);animation-timing-function:steps(1,end)}
-25.00%{transform:translate(10.0px,-6.0px) rotate(8.0deg) scale(1.000,1.040);animation-timing-function:steps(1,end)}
-37.50%{transform:translate(0.0px,-12.0px) rotate(0.0deg) scale(1.040,1.000);animation-timing-function:steps(1,end)}
-50.00%{transform:translate(-14.0px,0.0px) rotate(-12.0deg);animation-timing-function:steps(1,end)}
-62.50%{transform:translate(14.0px,0.0px) rotate(12.0deg);animation-timing-function:steps(1,end)}
-75.00%{transform:translate(0.0px,6.0px) rotate(0.0deg) scale(1.060,0.920);animation-timing-function:steps(1,end)}
-87.50%{transform:translate(0.0px,-10.0px) rotate(0.0deg) scale(0.970,1.040);animation-timing-function:steps(1,end)}
-100.00%{transform:translate(0.0px,0.0px) rotate(0.0deg);animation-timing-function:steps(1,end)}
 }
 @keyframes c_disco{
 0.00%{transform:translate(0.0px,0.0px) rotate(0.0deg);animation-timing-function:ease-in-out}
@@ -451,30 +418,7 @@
   #figFlip{position:absolute;left:0;top:0;width:444px;height:308px;transform-origin:222px 196px;transition:transform .25s ease}
   #figFlip.flip{transform:scaleX(-1)}
   #figBob{position:absolute;left:0;top:0;width:444px;height:308px;transform-origin:214.5px 282px;animation:bob 1.1s ease-in-out infinite alternate}
-  #dim{position:absolute;inset:0;background:radial-gradient(ellipse at 66% 8%,rgba(20,0,30,.15),rgba(10,0,10,.55));opacity:0;transition:opacity 1s;pointer-events:none}
-  #dim.on{opacity:1}
-  #sunburst{position:absolute;left:477px;top:-314px;width:900px;height:900px;border-radius:50%;opacity:0;transition:opacity .8s;mix-blend-mode:screen;pointer-events:none;
-    background:repeating-conic-gradient(from 0deg,rgba(255,214,90,.75) 0 7.5deg,rgba(255,122,0,0) 7.5deg 15deg);
-    -webkit-mask-image:radial-gradient(circle,#000 12%,rgba(0,0,0,.55) 38%,transparent 68%);mask-image:radial-gradient(circle,#000 12%,rgba(0,0,0,.55) 38%,transparent 68%)}
-  #sunburst.on{opacity:.8;animation:sunspin 16s linear infinite}
-  #sunburst.on.rev{animation-direction:reverse}
   @keyframes sunspin{to{transform:rotate(360deg)}}
-  #discoBall{position:absolute;left:1250px;top:-120px;width:120px;height:120px;transform:translateY(-320px);transition:transform 1.2s cubic-bezier(.3,1.35,.5,1);pointer-events:none}
-  #discoBall.on{transform:translateY(0)}
-  #discoBall::before{content:"";position:absolute;left:58px;top:-400px;width:4px;height:402px;background:linear-gradient(#222,#777)}
-  #discoBall .orb{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 30px rgba(255,255,255,.6),0 0 70px rgba(255,200,120,.45);
-    background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,transparent 2px 13px),repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 13px),
-      radial-gradient(circle at 34% 30%,#fff 0 8%,#e8e8e8 22%,#9aa 52%,#566 80%,#233);background-size:26px 26px,26px 26px,100% 100%;animation:discoSpin 1.6s linear infinite}
-  @keyframes discoSpin{to{background-position:26px 0,0 0,0 0}}
-  #specks{position:absolute;left:0;top:-120px;width:1920px;height:1200px;pointer-events:none;opacity:0;transition:opacity 1s;mix-blend-mode:screen;overflow:hidden}
-  #specks.on{opacity:1}
-  #speckSpin{position:absolute;left:1310px;top:110px;width:0;height:0;animation:sunspin 12s linear infinite}
-  .speck{position:absolute;border-radius:50%;background:#fff8e0;box-shadow:0 0 10px 3px rgba(255,236,180,.8)}
-  #pop{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;opacity:0;transform-origin:center}
-  #pop.seventies{font:400 92px/1 "Shrikhand",Georgia,serif;color:#ffd057;-webkit-text-stroke:3px #5a2a12;text-shadow:4px 4px 0 #ff7a00,8px 8px 0 #c8321e,12px 12px 0 #5a2a12,16px 16px 18px rgba(0,0,0,.4)}
-  #pop.eighties{font:400 84px/1 "Monoton","Orbitron",sans-serif;color:#fff;text-shadow:0 0 6px #fff,0 0 16px #ff3fd0,0 0 34px #ff3fd0,0 0 60px #00e1ff}
-  #swoosh{position:absolute;left:0;top:432px;width:2600px;height:120px;transform:translateX(-2700px) skewX(-24deg);pointer-events:none;
-    background:linear-gradient(#5a2a12 0 20%,#c8321e 20% 40%,#ff7a00 40% 60%,#ffb100 60% 80%,#ffd057 80% 100%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
   .bulbs{position:absolute;pointer-events:none}
   .bulb{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#a8682e,#5a2a0e);box-shadow:inset 0 0 2px #000;transition:background .08s,box-shadow .08s}
   .bulb.on{background:radial-gradient(circle at 35% 35%,#fff,#fff3b0 45%,#ffc23a);box-shadow:0 0 8px 3px rgba(255,214,90,.85),0 0 18px 6px rgba(255,150,40,.45)}
@@ -487,9 +431,7 @@
 <body>
   <div class="stage" id="stage">
   <div id="topfill"></div>
-  <div id="dim"></div>
   <div id="board">
-    <div id="sunburst"></div>
     <div id="lbBulbs" class="bulbs"></div>
     <div id="lb"><h2><i></i>TOP 10 ALL-TIME<i></i></h2><div id="lbWin"><div id="lbTrack"></div></div></div>
 
@@ -507,28 +449,6 @@
     <div id="date"><div id="dateBox"><span id="dateText"></span><div id="dateBulbs" class="bulbs"></div></div></div>
 
     <div id="fx"></div>
-    <svg id="glove" viewBox="0 0 150 150" aria-hidden="true">
-      <g stroke="#1e0e08" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M96 112 L152 146 L152 104 L110 88 Z" fill="#d23a1c"/>
-        <path d="M118 96 L152 112" stroke="#ffd057" stroke-width="7"/>
-        <rect x="70" y="88" width="46" height="28" rx="9" fill="#fff7ea" transform="rotate(-28 93 102)"/>
-        <rect x="26" y="58" width="16" height="40" rx="8" fill="#fff7ea" transform="rotate(-42 34 78)"/>
-        <rect x="48" y="20" width="16" height="50" rx="8" fill="#fff7ea"/>
-        <rect x="64" y="10" width="16" height="56" rx="8" fill="#fff7ea"/>
-        <rect x="80" y="14" width="16" height="52" rx="8" fill="#fff7ea"/>
-        <rect x="96" y="26" width="15" height="42" rx="7.5" fill="#fff7ea"/>
-        <path d="M46 62 Q44 98 62 108 Q90 116 106 96 Q114 78 110 56 Z" fill="#fff7ea"/>
-      </g>
-      <path d="M64 70 L64 92 M80 68 L80 92" stroke="#1e0e08" stroke-width="3" stroke-linecap="round" opacity=".5"/>
-    </svg>
-    <svg id="burst" viewBox="0 0 220 220" aria-hidden="true">
-      <polygon fill="#ffd057" stroke="#c8321e" stroke-width="7" stroke-linejoin="round" points="110,6 130,62 182,30 162,86 214,98 166,124 196,176 140,160 132,214 106,168 74,212 72,156 18,176 52,128 6,104 58,88 34,36 88,60"/>
-      <text x="110" y="124" text-anchor="middle" font-family="Orbitron,system-ui,sans-serif" font-weight="900" font-size="38" fill="#c8321e">HI-5!</text>
-    </svg>
-    <div id="discoBall"><div class="orb"></div></div>
-    <div id="specks"><div id="speckSpin"></div></div>
-    <div id="swoosh"></div>
-    <div id="pop"></div>
     <div id="flash"></div>
   </div>
   </div>
@@ -575,7 +495,7 @@
   const stage=$('stage');
   const embedded=!!window.SB_EMBED;
   if(embedded) document.body.classList.add('embed');
-  const CEL={"jump": {"dur": 1.9, "origin": "214.5px 282.0px"}, "spin": {"dur": 2.0, "origin": "222.0px 196.0px"}, "dance": {"dur": 2.94, "origin": "214.5px 282.0px"}, "highfive": {"dur": 2.4, "origin": "214.5px 282.0px"}, "cartwheel": {"dur": 3.2, "origin": "222.0px 196.0px"}, "moonwalk": {"dur": 3.4, "origin": "222.0px 196.0px"}, "shimmy": {"dur": 1.9, "origin": "214.5px 282.0px"}, "robot": {"dur": 2.4, "origin": "214.5px 282.0px"}, "disco": {"dur": 3.3, "origin": "214.5px 282.0px"}, "rollerdisco": {"dur": 3.6, "origin": "222.0px 196.0px"}, "backflip": {"dur": 1.9, "origin": "222.0px 196.0px"}, "runningman": {"dur": 2.7, "origin": "214.5px 282.0px"}, "headbang": {"dur": 1.8, "origin": "214.5px 282.0px"}, "bounce": {"dur": 2.6, "origin": "214.5px 282.0px"}, "twist": {"dur": 2.7, "origin": "222.0px 196.0px"}};
+  const CEL={"jump": {"dur": 1.9, "origin": "214.5px 282.0px"}, "spin": {"dur": 2.0, "origin": "222.0px 196.0px"}, "dance": {"dur": 2.94, "origin": "214.5px 282.0px"}, "cartwheel": {"dur": 3.2, "origin": "222.0px 196.0px"}, "moonwalk": {"dur": 3.4, "origin": "222.0px 196.0px"}, "shimmy": {"dur": 1.9, "origin": "214.5px 282.0px"}, "robot": {"dur": 2.4, "origin": "214.5px 282.0px"}, "disco": {"dur": 3.3, "origin": "214.5px 282.0px"}, "rollerdisco": {"dur": 3.6, "origin": "222.0px 196.0px"}, "backflip": {"dur": 1.9, "origin": "222.0px 196.0px"}, "runningman": {"dur": 2.7, "origin": "214.5px 282.0px"}, "headbang": {"dur": 1.8, "origin": "214.5px 282.0px"}, "bounce": {"dur": 2.6, "origin": "214.5px 282.0px"}, "twist": {"dur": 2.7, "origin": "222.0px 196.0px"}};
   const BOWL_DUR=2.2, REL=[1124.6,131.8], BALL_R=17;
   const rand=(a,b)=>a+Math.random()*(b-a), chance=p=>Math.random()<p, pickOne=a=>a[Math.floor(Math.random()*a.length)];
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -740,10 +660,9 @@
   async function celebrate(opts={}){
     const names=Object.keys(CEL).filter(n=>n!==celebrate.last && (!opts.only||opts.only.includes(n)));
     const name=pickOne(names); celebrate.last=name;
-    const c=CEL[name], sp=name==='highfive'?1:rand(.8,1.2), reps=(c.dur<2.2&&chance(.35))?2:1, dur=c.dur*sp;
-    setFlip(name!=='highfive' && chance(.35));
+    const c=CEL[name], sp=rand(.8,1.2), reps=(c.dur<2.2&&chance(.35))?2:1, dur=c.dur*sp;
+    setFlip(chance(.35));
     anim(wrap,'c_'+name+' '+dur.toFixed(2)+'s ease-in-out 0s '+reps+' both',c.origin);
-    if(name==='highfive'){ anim($('glove'),'gloveFive '+dur+'s both'); anim($('burst'),'burst '+dur+'s both'); setTimeout(()=>play('h5'),dur*300); }
     if(opts.sound) play(opts.sound);
     if(opts.confetti) confetti();
     await sleep(dur*reps*1000+150);
@@ -762,59 +681,16 @@
     }
   }
 
-  // ---------- 1970s / 80s effects ----------
-  const WORDS70=['FAR OUT!','DYNO-MITE!','GROOVY!','RIGHT ON!','OUTTA SIGHT!','CAN YOU DIG IT?','BOOGIE!','KEEP ON ROLLIN!','FOXY!','SOLID!'];
-  const WORDS80=['RADICAL!','TUBULAR!','TOTALLY RAD!','GNARLY!','AWESOME!','BODACIOUS!','HIGH SCORE!','BONUS!','EXTRA BALL!','STRIKE!'];
-  const ZONES=[[1180,1330,40,170],[130,620,20,140],[600,1320,372,392],[160,560,935,955],[1360,1760,935,955]];
-  async function popWord(){
-    const p=$('pop'), seventies=chance(.55);
-    p.className=seventies?'seventies':'eighties'; p.textContent=pickOne(seventies?WORDS70:WORDS80);
-    const z=pickOne(ZONES), x=rand(z[0],z[1]), y=rand(z[2],z[3]), w=p.offsetWidth, r=rand(-12,12);
-    const left=Math.max(20,Math.min(1900-w,x-w/2));
-    p.style.left=left+'px'; p.style.top=y+'px';
-    play(pickOne(['h5','h5','h4']));
-    const a=p.animate([
-      {opacity:0,transform:`scale(.1) rotate(${r-30}deg)`},
-      {opacity:1,transform:`scale(1.25) rotate(${r+4}deg)`,offset:.15},
-      {opacity:1,transform:`scale(1) rotate(${r}deg)`,offset:.25},
-      {opacity:1,transform:`scale(1.06) rotate(${r-3}deg)`,offset:.55},
-      {opacity:0,transform:`translateY(-60px) scale(.9) rotate(${r}deg)`}],{duration:rand(1800,2600),easing:'ease-out',fill:'both'});
-    await a.finished.catch(()=>{});
-  }
-  let speckMade=false;
-  function makeSpecks(){ if(speckMade) return; speckMade=true; const s=$('speckSpin');
-    for(let i=0;i<90;i++){ const d=document.createElement('span'); d.className='speck'; const a=Math.random()*Math.PI*2, r=rand(120,1500), z=rand(4,11);
-      d.style.left=(Math.cos(a)*r).toFixed(0)+'px'; d.style.top=(Math.sin(a)*r).toFixed(0)+'px'; d.style.width=d.style.height=z.toFixed(0)+'px'; d.style.opacity=rand(.45,1).toFixed(2); s.appendChild(d); } }
-  async function disco(){
-    makeSpecks();
-    $('discoBall').classList.add('on'); $('dim').classList.add('on');
-    await sleep(900); $('specks').classList.add('on');
-    play(pickOne(['h6','h6','h2']));
-    await celebrate({only:['disco','rollerdisco','twist','dance','robot','runningman']});
-    if(chance(.6)) await celebrate({only:['disco','twist','spin','moonwalk']});
-    $('specks').classList.remove('on'); $('dim').classList.remove('on');
-    await sleep(500); $('discoBall').classList.remove('on'); ballBack();
-  }
-  async function swoosh(){
-    const el=$('swoosh'); el.style.top=pickOne([432,470,30,-90])+'px';
-    play(pickOne(['h3','h4']),.8);
-    await el.animate([{transform:'translateX(-2700px) skewX(-24deg)'},{transform:'translateX(2100px) skewX(-24deg)'}],{duration:rand(900,1400),easing:'cubic-bezier(.6,.1,.4,.9)'}).finished.catch(()=>{});
-  }
+  // ---------- effects ----------
   function flash(){ $('flash').animate([{opacity:0},{opacity:.6},{opacity:0}],{duration:420}); }
-  function sunburst(on){ const s=$('sunburst'); s.classList.toggle('rev',chance(.5)); s.classList.toggle('on',on); }
 
   // ---------- the director: a never-ending random show ----------
   let lastSpin=0, bigQueued=false;
   const ACTS=[
-    ['bowl',22, async()=>{ await bowl(); if(chance(.7)){ if(chance(.4)) sunburst(true); await celebrate({sound:pickOne(['h6','h6','h2','h5']),confetti:chance(.75)}); sunburst(false); } ballBack(); }],
-    ['dance',18, async()=>{ if(chance(.3)) sunburst(true); await celebrate({sound:chance(.55)?pickOne(['h6','h2','h5','h1']):null,confetti:chance(.3)}); if(chance(.35)) await celebrate(); sunburst(false); ballBack(); }],
-    ['word',14, async()=>{ const p=popWord(); if(chance(.5)) await celebrate({only:['jump','headbang','shimmy','bounce','spin','robot']}); await p; }],
-    ['disco',7, disco],
-    ['swoosh',8, async()=>{ await swoosh(); if(chance(.5)) await popWord(); }],
-    ['sunburst',6, async()=>{ sunburst(true); play(pickOne(['h2','h6']),.8); await celebrate(); await sleep(rand(800,2000)); sunburst(false); }],
-    ['highfive',6, async()=>{ await celebrate({only:['highfive']}); if(chance(.5)) await popWord(); }],
-    ['spin',8, async()=>{ if(Date.now()-lastSpin<15000) return; lastSpin=Date.now(); flash(); const ms=spinAll(); await sleep(ms+300); if(chance(.5)) await popWord(); }],
-    ['rest',6, async()=>{ await sleep(rand(1200,3200)); }],
+    ['bowl',30, async()=>{ await bowl(); if(chance(.7)) await celebrate({sound:pickOne(['h6','h6','h2','h5']),confetti:chance(.75)}); ballBack(); }],
+    ['dance',28, async()=>{ await celebrate({sound:chance(.55)?pickOne(['h6','h2','h5','h1']):null,confetti:chance(.3)}); if(chance(.35)) await celebrate(); ballBack(); }],
+    ['spin',10, async()=>{ if(Date.now()-lastSpin<15000) return; lastSpin=Date.now(); flash(); const ms=spinAll(); await sleep(ms+300); }],
+    ['rest',8, async()=>{ await sleep(rand(1200,3200)); }],
   ];
   function pickAct(){ const tot=ACTS.reduce((t,a)=>t+a[1],0); let r=Math.random()*tot; for(const a of ACTS){ r-=a[1]; if(r<=0) return a; } return ACTS[0]; }
   let lastAct='';
@@ -831,11 +707,10 @@
   }
   // new scores from the editor / phone: the full fanfare
   async function bigMoment(){
-    lastSpin=Date.now(); flash(); swoosh();
+    lastSpin=Date.now(); flash();
     const ms=spinAll(); await sleep(ms+200);
-    sunburst(true); confetti();
+    confetti();
     await celebrate({sound:'h6',confetti:true});
-    await popWord(); sunburst(false);
   }
 
   // ---------- Top 10 ----------
